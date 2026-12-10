@@ -16,14 +16,14 @@
 
         <meta-data
             android:name="xposeddescription"
-            android:value="HyperOS 公交导航超级岛开发版。当前提供模块入口与高德进程诊断；真实站点数据适配尚待实机分析。" />
+            android:value="HyperOS 公交导航超级岛开发版，提供模块入口与高德进程诊断，真实站点数据适配尚待实机分析。" />
 
         <meta-data
             android:name="xposedminversion"
             android:value="82" />
 
         <activity
-            android:name="dev.hypertransit.island.MainActivity"
+            android:name=".MainActivity"
             android:exported="true">
 
             <intent-filter>
@@ -36,3 +36,4 @@
     </application>
 
 </manifest>
+
