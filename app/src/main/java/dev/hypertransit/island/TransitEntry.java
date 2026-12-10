@@ -3,6 +3,8 @@ package dev.hypertransit.island;
 import android.app.Activity;
 import android.util.Log;
 
+import java.util.Set;
+
 import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedBridge;
@@ -29,37 +31,39 @@ public final class TransitEntry implements IXposedHookLoadPackage {
         XposedBridge.log(TAG + ": " + message);
 
         try {
-            int count = XposedBridge.hookAllMethods(
-                    Activity.class,
-                    "onResume",
-                    new XC_MethodHook() {
+            Set<XC_MethodHook.Unhook> hooks =
+                    XposedBridge.hookAllMethods(
+                            Activity.class,
+                            "onResume",
+                            new XC_MethodHook() {
 
-                        @Override
-                        protected void afterHookedMethod(
-                                MethodHookParam param) {
+                                @Override
+                                protected void afterHookedMethod(
+                                        MethodHookParam param) {
 
-                            try {
-                                Activity activity =
-                                        (Activity) param.thisObject;
+                                    try {
+                                        Activity activity =
+                                                (Activity) param.thisObject;
 
-                                String activityName =
-                                        activity.getClass().getName();
+                                        String activityName =
+                                                activity.getClass().getName();
 
-                                String logMessage =
-                                        "ACTIVITY RESUMED: " + activityName;
+                                        String logMessage =
+                                                "ACTIVITY RESUMED: " + activityName;
 
-                                Log.i(TAG, logMessage);
-                                XposedBridge.log(TAG + ": " + logMessage);
+                                        Log.i(TAG, logMessage);
+                                        XposedBridge.log(TAG + ": " + logMessage);
 
-                            } catch (Throwable error) {
-                                XposedBridge.log(TAG
-                                        + ": activity log error: "
-                                        + Log.getStackTraceString(error));
-                            }
-                        }
-                    });
+                                    } catch (Throwable error) {
+                                        XposedBridge.log(TAG
+                                                + ": activity log error: "
+                                                + Log.getStackTraceString(error));
+                                    }
+                                }
+                            });
 
-            String success = "ACTIVITY HOOK REGISTERED methods=" + count;
+            String success = "ACTIVITY HOOK REGISTERED methods="
+                    + hooks.size();
 
             Log.i(TAG, success);
             XposedBridge.log(TAG + ": " + success);
