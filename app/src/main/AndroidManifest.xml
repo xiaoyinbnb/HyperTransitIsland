@@ -3,7 +3,7 @@
     <application
         android:allowBackup="false"
         android:label="HyperTransitIsland"
-        android:description="公交导航超级岛 LSPosed 模块开发版"
+        android:description="@string/module_description"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposeddescription" android:value="HyperOS 公交导航超级岛开发版。当前提供模块入口与高德进程诊断；真实站点数据适配尚待实机分析。" />
