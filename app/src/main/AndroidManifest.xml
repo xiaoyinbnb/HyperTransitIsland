@@ -2,10 +2,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="false"
         android:label="HyperTransitIsland"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <meta-data
             android:name="xposedmodule"
@@ -13,7 +16,7 @@
 
         <meta-data
             android:name="xposeddescription"
-            android:value="公交导航超级岛 LSPosed 模块开发版" />
+            android:value="HyperOS 公交导航超级岛开发版。当前提供模块入口与高德进程诊断；真实站点数据适配尚待实机分析。" />
 
         <meta-data
             android:name="xposedminversion"
